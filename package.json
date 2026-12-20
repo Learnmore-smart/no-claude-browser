@@ -1,0 +1,11 @@
+{
+  "name": "no-claude-browser",
+  "version": "1.0.0",
+  "description": "Manifest V3 browser extension blocking Anthropic domains and detecting MITNA/no-Anthropic page policies",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "validate": "node scripts/validate.js"
+  }
+}

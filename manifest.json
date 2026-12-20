@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "no-claude-browser",
+  "version": "1.0.0",
+  "description": "Blocks browser requests to Anthropic domains and detects MITNA/no-Anthropic opt-out policies on the pages you visit.",
+  "permissions": ["declarativeNetRequest", "storage", "activeTab"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "core",
+        "enabled": true,
+        "path": "rules/core.json"
+      },
+      {
+        "id": "extended",
+        "enabled": false,
+        "path": "rules/extended.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["src/policy-detect.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

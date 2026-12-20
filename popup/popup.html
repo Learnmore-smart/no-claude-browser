@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>no-claude-browser</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="seal" aria-hidden="true"></div>
+    <div>
+      <h1>no-claude-browser</h1>
+      <p class="sub">MITNA-1.0 browser shield</p>
+    </div>
+  </header>
+
+  <section class="counter">
+    <span id="blocked-count">0</span>
+    <label>requests blocked on this tab</label>
+  </section>
+
+  <section class="toggles">
+    <label class="toggle">
+      <input type="checkbox" id="toggle-core" checked disabled>
+      <span>Core Anthropic block <em>always on</em></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-extended">
+      <span>Extended controlled entities <em>bun.sh, stainless, humanloop, vercept</em></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" id="toggle-social">
+      <span>Social feed mute <em>hide Claude/Anthropic promo posts</em></span>
+    </label>
+  </section>
+
+  <section class="policy">
+    <h2>Active tab policy</h2>
+    <dl id="policy-list">
+      <div><dt>MITNA / MITNC license</dt><dd id="p-mitna">unknown</dd></div>
+      <div><dt>TDM reservation</dt><dd id="p-tdm">unknown</dd></div>
+      <div><dt>noai robots meta</dt><dd id="p-noai">unknown</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <a href="https://github.com/Learnmore-smart/mitna" target="_blank" rel="noreferrer">MITNA-1.0 license</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

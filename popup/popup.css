@@ -1,0 +1,88 @@
+:root {
+  --bg: #09090B;
+  --panel: #131316;
+  --border: #26262b;
+  --text: #F5F4F0;
+  --muted: #8e8e96;
+  --crimson: #E11D48;
+  font-family: 'Geist Mono', 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background:
+    linear-gradient(45deg, transparent 44%, var(--crimson) 44%, var(--crimson) 56%, transparent 56%),
+    var(--panel);
+  border: 1px solid var(--border);
+  flex: none;
+}
+
+h1 { font-size: 13px; margin: 0; letter-spacing: 0.02em; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 10px; }
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.counter span {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.counter label { color: var(--muted); }
+
+.toggles { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+
+.toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  cursor: pointer;
+}
+
+.toggle input { accent-color: var(--crimson); margin-top: 1px; }
+.toggle span { line-height: 1.35; }
+.toggle em { display: block; font-style: normal; color: var(--muted); font-size: 10px; }
+
+.policy { padding: 10px 16px; }
+.policy h2 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; }
+.policy dl { margin: 0; }
+.policy dl div { display: flex; justify-content: space-between; padding: 3px 0; }
+.policy dt { color: var(--muted); }
+.policy dd { margin: 0; font-weight: 700; }
+.policy dd.yes { color: var(--crimson); }
+.policy dd.no { color: var(--muted); }
+
+footer {
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--border);
+}
+
+footer a { color: var(--muted); text-decoration: none; font-size: 10px; }
+footer a:hover { color: var(--text); }
